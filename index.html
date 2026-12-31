@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KepoPay - Dompet Digital Modern</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Ikon Lucide via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-logo">K</div>
+        <div>
+          <h1 class="brand-name">KepoPay</h1>
+          <p class="brand-greeting">Halo, <span id="userName">Pengguna</span> 👋</p>
+        </div>
+      </div>
+      <button class="icon-btn" id="btnTogglePrivacy" title="Sembunyikan/Tampilkan Saldo">
+        <i data-lucide="eye" id="privacyIcon"></i>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Tab Beranda -->
+      <section id="tab-home" class="tab-section active">
+        <!-- Kartu Saldo Virtual -->
+        <div class="balance-card">
+          <div class="card-top">
+            <span class="card-label">Saldo KepoPay</span>
+            <span class="card-badge">Premium</span>
+          </div>
+          <div class="card-balance" id="balanceDisplay">Rp 2.500.000</div>
+          <div class="card-bottom">
+            <div>
+              <span class="card-meta-label">Nomor Akun</span>
+              <p class="card-meta-value">0812 •••• 7890</p>
+            </div>
+            <div class="card-chip">
+              <i data-lucide="nfc"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Menu Aksi Cepat -->
+        <div class="quick-actions">
+          <button class="action-btn" onclick="openModal('topup')">
+            <div class="action-icon blue"><i data-lucide="plus-circle"></i></div>
