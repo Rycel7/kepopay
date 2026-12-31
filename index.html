@@ -46,7 +46,40 @@
           </div>
         </div>
 
-        <!-- Menu Aksi Cepat -->
-        <div class="quick-actions">
-          <button class="action-btn" onclick="openModal('topup')">
-            <div class="action-icon blue"><i data-lucide="plus-circle"></i></div>
+<!-- Menu Aksi Cepat (8 Menu) -->
+<div class="quick-actions">
+  <button class="action-btn" onclick="openModal('topup')">
+    <div class="action-icon blue"><i data-lucide="plus-circle"></i></div>
+    <span>Top Up</span>
+  </button>
+  <button class="action-btn" onclick="openModal('transfer')">
+    <div class="action-icon green"><i data-lucide="send"></i></div>
+    <span>Transfer</span>
+  </button>
+  <button class="action-btn" onclick="openModal('qris')">
+    <div class="action-icon purple"><i data-lucide="qr-code"></i></div>
+    <span>QRIS</span>
+  </button>
+  <button class="action-btn" onclick="switchTab('history')">
+    <div class="action-icon orange"><i data-lucide="receipt"></i></div>
+    <span>Mutasi</span>
+  </button>
+
+  <!-- Menu Baru -->
+  <button class="action-btn" onclick="openModal('pulsa')">
+    <div class="action-icon teal"><i data-lucide="smartphone"></i></div>
+    <span>Pulsa</span>
+  </button>
+  <button class="action-btn" onclick="openModal('pln')">
+    <div class="action-icon yellow"><i data-lucide="zap"></i></div>
+    <span>Listrik</span>
+  </button>
+  <button class="action-btn" onclick="openModal('voucher')">
+    <div class="action-icon pink"><i data-lucide="gamepad-2"></i></div>
+    <span>Voucher</span>
+  </button>
+  <button class="action-btn" onclick="openModal('celengan')">
+    <div class="action-icon indigo"><i data-lucide="piggy-bank"></i></div>
+    <span>Celengan</span>
+  </button>
+</div>
