@@ -32,7 +32,64 @@ function showToast(message) {
   toast.classList.add('show');
   setTimeout(() => toast.classList.remove('show'), 2500);
 }
+// Form Pulsa & Data
+document.getElementById('formPulsa').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const phone = document.getElementById('pulsaPhone').value.trim();
+  const select = document.getElementById('pulsaNominal');
+  const amount = Number(select.value);
+  const label = select.options[select.selectedIndex].text.split(' (')[0];
 
+  if (amount > appData.balance) return showToast('Saldo tidak mencukupi!');
+
+  addTransaction(`${label} - ${phone}`, 'Pulsa & Data', amount, 'expense');
+  e.target.reset();
+  closeModal('pulsa');
+  showToast(`${label} berhasil dibeli!`);
+});
+
+// Form Token Listrik (PLN)
+document.getElementById('formPln').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const plnId = document.getElementById('plnId').value.trim();
+  const amount = Number(document.getElementById('plnNominal').value);
+
+  if (amount > appData.balance) return showToast('Saldo tidak mencukupi!');
+
+  addTransaction(`Token PLN (${plnId})`, 'Listrik', amount, 'expense');
+  e.target.reset();
+  closeModal('pln');
+  showToast(`Token listrik ${formatRupiah(amount)} berhasil!`);
+});
+
+// Form Voucher & Game
+document.getElementById('formVoucher').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const type = document.getElementById('voucherType').value;
+  const account = document.getElementById('voucherAccount').value.trim();
+  const amount = Number(document.getElementById('voucherNominal').value);
+
+  if (amount > appData.balance) return showToast('Saldo tidak mencukupi!');
+
+  addTransaction(`${type} (${account})`, 'Voucher', amount, 'expense');
+  e.target.reset();
+  closeModal('voucher');
+  showToast(`Pembelian ${type} berhasil!`);
+});
+
+// Form Celengan
+document.getElementById('formCelengan').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const goal = document.getElementById('celenganGoal').value.trim();
+  const amount = Number(document.getElementById('celenganAmount').value);
+
+  if (amount > appData.balance) return showToast('Saldo tidak mencukupi!');
+
+  addTransaction(`Celengan: ${goal}`, 'Tabungan', amount, 'expense');
+  e.target.reset();
+  closeModal('celengan');
+  showToast(`Berhasil menyisihkan ${formatRupiah(amount)}!`);
+});
 function renderUI() {
   // Saldo
   const balanceEl = document.getElementById('balanceDisplay');
@@ -207,54 +264,3 @@ document.querySelectorAll('.modal-overlay').forEach(overlay => {
 
 // Inisialisasi awal
 renderUI();
-
-/* Logo Badge pada Setiap Menu */
-.action-icon {
-  position: relative;
-  width: 54px;
-  height: 54px;
-  border-radius: 18px;
-  color: #ffffff;
-  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.12);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.action-btn:hover .action-icon {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 18px rgba(15, 23, 42, 0.18);
-}
-
-.action-icon svg {
-  width: 24px;
-  height: 24px;
-  stroke-width: 2.2;
-}
-
-.mini-badge {
-  position: absolute;
-  bottom: -6px;
-  background: #ffffff;
-  color: #0f172a;
-  font-size: 0.56rem;
-  font-weight: 800;
-  padding: 2px 6px;
-  border-radius: 99px;
-  letter-spacing: 0.4px;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
-  border: 1px solid #e2e8f0;
-}
-
-/* Warna Gradasi Tiap Logo Menu */
-.grad-blue   { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
-.grad-green  { background: linear-gradient(135deg, #22c55e, #15803d); }
-.grad-purple { background: linear-gradient(135deg, #a855f7, #6d28d9); }
-.grad-orange { background: linear-gradient(135deg, #f97316, #c2410c); }
-.grad-teal   { background: linear-gradient(135deg, #14b8a6, #0f766e); }
-.grad-yellow { background: linear-gradient(135deg, #eab308, #a16207); }
-.grad-pink   { background: linear-gradient(135deg, #ec4899, #be185d); }
-.grad-indigo { background: linear-gradient(135deg, #6366f1, #3730a3); }
-
-/* Jarak teks agar tidak bertumpuk dengan badge */
-.action-btn {
-  gap: 10px;
-}
