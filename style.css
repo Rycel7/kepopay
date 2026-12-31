@@ -510,3 +510,53 @@ form input, form select {
 .toast.show {
   opacity: 1;
 }
+/* Logo Badge pada Setiap Menu */
+.action-icon {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  border-radius: 18px;
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.12);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.action-btn:hover .action-icon {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 18px rgba(15, 23, 42, 0.18);
+}
+
+.action-icon svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 2.2;
+}
+
+.mini-badge {
+  position: absolute;
+  bottom: -6px;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 0.56rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 99px;
+  letter-spacing: 0.4px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
+  border: 1px solid #e2e8f0;
+}
+
+/* Warna Gradasi Tiap Logo Menu */
+.grad-blue   { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+.grad-green  { background: linear-gradient(135deg, #22c55e, #15803d); }
+.grad-purple { background: linear-gradient(135deg, #a855f7, #6d28d9); }
+.grad-orange { background: linear-gradient(135deg, #f97316, #c2410c); }
+.grad-teal   { background: linear-gradient(135deg, #14b8a6, #0f766e); }
+.grad-yellow { background: linear-gradient(135deg, #eab308, #a16207); }
+.grad-pink   { background: linear-gradient(135deg, #ec4899, #be185d); }
+.grad-indigo { background: linear-gradient(135deg, #6366f1, #3730a3); }
+
+/* Jarak teks agar tidak bertumpuk dengan badge */
+.action-btn {
+  gap: 10px;
+}
